@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shivam's Happy Place</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        .container {
+            width: 100%;
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 15px;
+            background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Message Box */
+        .message-box {
+            background-color: white;
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+        }
+        
+        .message-title {
+            font-size: 1.6rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .message-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .message-content p {
+            margin-bottom: 15px;
+        }
+        
+        /* Interactive Cards */
+        .interactive-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .interactive-card:active {
+            transform: scale(0.98);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: #2575fc;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Joke & Compliment Boxes */
+        .joke-box, .compliment-box {
+            background-color: #f8f9ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff9a9e;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .compliment-box {
+            border-left-color: #6a11cb;
+        }
+        
+        /* Buttons */
+        .action-btn {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .joke-btn {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            color: white;
+        }
+        
+        .compliment-btn {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Balloon Section */
+        .balloon-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 10px 0;
+        }
+        
+        .balloon {
+            width: 70px;
+            height: 80px;
+            background-color: #ff9a9e;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        .balloon:active {
+            transform: scale(1.3);
+        }
+        
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 12px;
+            background-color: #333;
+        }
+        
+        .balloon:nth-child(2n) {
+            background-color: #6a11cb;
+        }
+        
+        .balloon:nth-child(3n) {
+            background-color: #2575fc;
+        }
+        
+        .balloon:nth-child(4n) {
+            background-color: #ff9a9e;
+        }
+        
+        /* Gallery */
+        .gallery-section {
+            background-color: white;
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+        
+        .gallery-title {
+            font-size: 1.6rem;
+            color: #2575fc;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .photo-placeholder {
+            height: 150px;
+            background-color: #f8f9ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #6a11cb;
+            border: 2px dashed #c3cfe2;
+            transition: all 0.3s ease;
+        }
+        
+        .photo-placeholder:active {
+            background-color: #eef1ff;
+            transform: scale(0.97);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .heart {
+            color: #ff9a9e;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        /* Swipe indicator for mobile */
+        .swipe-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #6a11cb;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+        
+        /* Navigation dots for mobile */
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #c3cfe2;
+            transition: background-color 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background-color: #6a11cb;
+        }
+        
+        /* Safe area for notches */
+        .safe-area-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        
+        /* Animations */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .balloon {
+                width: 60px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (min-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container safe-area-top">
+        <header>
+            <h1>Shivam's Happy Place</h1>
+            <p class="subtitle">A website to bring joy and smiles to my awesome brother!</p>
+            <p class="swipe-hint"><i class="fas fa-arrow-down"></i> Swipe down for more happiness</p>
+        </header>
+        
+        <section class="message-box">
+            <h2 class="message-title"><i class="fas fa-heart"></i> A Special Message</h2>
+            <div class="message-content">
+                <p>Dear Shivam,</p>
+                <p>This website is just for you! You're an amazing brother and I wanted to create something to make you smile.</p>
+                <p>Tap on the balloons, get jokes and compliments, and remember how special you are!</p>
+                <p>With love,<br>Your Sibling ❤️</p>
+            </div>
+        </section>
+        
+        <section class="interactive-card">
+            <h3 class="card-title"><i class="fas fa-laugh-beam"></i> Joke Generator</h3>
+            <div class="joke-box">
+                <p id="joke-text">Why don't scientists trust atoms? Because they make up everything!</p>
+            </div>
+            <button class="action-btn joke-btn" id="new-joke-btn">
+                <i class="fas fa-grin-squint-tears"></i> Make Me Laugh!
+            </button>
+        </section>
+        
+        <section class="interactive-card">
+            <h3 class="card-title"><i class="fas fa-star"></i> Compliment Generator</h3>
+            <div class="compliment-box">
+                <p id="compliment-text">You have an incredible ability to make people feel special!</p>
+            </div>
+            <button class="action-btn compliment-btn" id="new-compliment-btn">
+                <i class="fas fa-heart"></i> Give Me A Compliment!
+            </button>
+        </section>
+        
+        <section class="interactive-card">
+            <h3 class="card-title"><i class="fas fa-birthday-cake"></i> Balloon Popper</h3>
+            <p>Tap on the balloons to pop them!</p>
+            <div class="balloon-container" id="balloon-container">
+                <!-- Balloons will be added here by JavaScript -->
+            </div>
+            <button class="action-btn joke-btn" id="reset-balloons-btn">
+                <i class="fas fa-redo"></i> More Balloons!
+            </button>
+        </section>
+        
+        <section class="gallery-section">
+            <h3 class="gallery-title"><i class="fas fa-images"></i> Happy Memories</h3>
+            <p>Imagine our wonderful memories together!</p>
+            <div class="photo-grid">
+                <div class="photo-placeholder">📸</div>
+                <div class="photo-placeholder">😄</div>
+                <div class="photo-placeholder">🎉</div>
+                <div class="photo-placeholder">🏆</div>
+                <div class="photo-placeholder">🌄</div>
+                <div class="photo-placeholder">🍕</div>
+            </div>
+            <p class="swipe-hint">Tap on the photos to "open" them</p>
+        </section>
+        
+        <footer>
+            <p class="footer-text">Made with <span class="heart">❤️</span> for Shivam</p>
+            <p class="footer-text">You are amazing just the way you are!</p>
+            <div class="nav-dots">
+                <div class="nav-dot active"></div>
+                <div class="nav-dot"></div>
+                <div class="nav-dot"></div>
+                <div class="nav-dot"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Make sure we're in mobile mode
+        document.addEventListener('touchstart', function() {}, {passive: true});
+        
+        // Joke Generator
+        const jokes = [
+            "Why don't scientists trust atoms? Because they make up everything!",
+            "Why did the scarecrow win an award? He was outstanding in his field!",
+            "Why don't eggs tell jokes? They'd crack each other up!",
+            "What do you call a fake noodle? An impasta!",
+            "Why did the bicycle fall over? Because it was two-tired!",
+            "What do you call a bear with no teeth? A gummy bear!",
+            "Why can't your nose be 12 inches long? Because then it would be a foot!",
+            "What do you call cheese that isn't yours? Nacho cheese!",
+            "Why don't skeletons fight each other? They don't have the guts!",
+            "What did one wall say to the other wall? I'll meet you at the corner!"
+        ];
+        
+        const jokeText = document.getElementById('joke-text');
+        const newJokeBtn = document.getElementById('new-joke-btn');
+        
+        newJokeBtn.addEventListener('click', function() {
+            const randomIndex = Math.floor(Math.random() * jokes.length);
+            jokeText.textContent = jokes[randomIndex];
+            
+            // Add haptic feedback if available
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+            
+            // Visual feedback
+            jokeText.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                jokeText.style.transform = 'scale(1)';
+            }, 200);
+        });
+        
+        // Add touch feedback for joke button
+        newJokeBtn.addEventListener('touchstart', function() {
+            this.style.opacity = '0.8';
+        });
+        
+        newJokeBtn.addEventListener('touchend', function() {
+            this.style.opacity = '1';
+        });
+        
+        // Compliment Generator
+        const compliments = [
+            "You have an incredible ability to make people feel special!",
+            "Your positivity is infectious and lights up any room!",
+            "You're not just a brother, you're a true friend and an amazing person!",
+            "Your strength and resilience inspire everyone around you!",
+            "You have a heart of gold and a smile that can brighten anyone's day!",
+            "You're smarter, stronger, and more capable than you realize!",
+            "The world is a better place because you're in it!",
+            "You have a unique talent for finding joy in simple things!",
+            "You're a constant source of support and love for your family!",
+            "Your kindness and generosity make you truly one of a kind!"
+        ];
+        
+        const complimentText = document.getElementById('compliment-text');
+        const newComplimentBtn = document.getElementById('new-compliment-btn');
+        
+        newComplimentBtn.addEventListener('click', function() {
+            const randomIndex = Math.floor(Math.random() * compliments.length);
+            complimentText.textContent = compliments[randomIndex];
+            
+            // Add haptic feedback if available
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+            
+            // Visual feedback
+            complimentText.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                complimentText.style.transform = 'scale(1)';
+            }, 200);
+        });
+        
+        // Add touch feedback for compliment button
+        newComplimentBtn.addEventListener('touchstart', function() {
+            this.style.opacity = '0.8';
+        });
+        
+        newComplimentBtn.addEventListener('touchend', function() {
+            this.style.opacity = '1';
+        });
+        
+        // Balloon Popper - Mobile Optimized
+        const balloonContainer = document.getElementById('balloon-container');
+        const resetBalloonsBtn = document.getElementById('reset-balloons-btn');
+        
+        function createBalloons(count) {
+            balloonContainer.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.textContent = '🎈';
+                balloon.setAttribute('aria-label', 'Balloon');
+                
+                // Touch event for mobile
+                balloon.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    popBalloon(this);
+                });
+                
+                // Click event as fallback
+                balloon.addEventListener('click', function() {
+                    popBalloon(this);
+                });
+                
+                balloonContainer.appendChild(balloon);
+            }
+        }
+        
+        function popBalloon(balloon) {
+            // Add haptic feedback if available
+            if (navigator.vibrate) {
+                navigator.vibrate(100);
+            }
+            
+            // Play pop sound
+            try {
+                const popSound = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ');
+                popSound.play().catch(e => console.log("Audio play failed"));
+            } catch(e) {}
+            
+            // Balloon pop animation
+            balloon.textContent = '💥';
+            balloon.style.backgroundColor = 'white';
+            balloon.style.transform = 'scale(1.5)';
+            balloon.style.pointerEvents = 'none';
+            
+            // Create floating particles
+            createParticles(balloon);
+            
+            setTimeout(() => {
+                balloon.style.opacity = '0';
+                setTimeout(() => {
+                    if (balloon.parentNode) {
+                        balloon.parentNode.removeChild(balloon);
+                    }
+                }, 300);
+            }, 200);
+        }
+        
+        function createParticles(element) {
+            const rect = element.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.backgroundColor = getComputedStyle(element).backgroundColor;
+                particle.style.borderRadius = '50%';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                document.body.appendChild(particle);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 30 + Math.random() * 50;
+                const targetX = x + Math.cos(angle) * distance;
+                const targetY = y + Math.sin(angle) * distance;
+                
+                const animation = particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${targetX - x}px, ${targetY - y}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 500 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                };
+            }
+        }
+        
+        resetBalloonsBtn.addEventListener('click', function() {
+            createBalloons(6);
+            
+            // Add haptic feedback if available
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        });
+        
+        // Add touch feedback for reset button
+        resetBalloonsBtn.addEventListener('touchstart', function() {
+            this.style.opacity = '0.8';
+        });
+        
+        resetBalloonsBtn.addEventListener('touchend', function() {
+            this.style.opacity = '1';
+        });
+        
+        // Initialize balloons
+        createBalloons(6);
+        
+        // Photo placeholders interaction
+        const photoPlaceholders = document.querySelectorAll('.photo-placeholder');
+        photoPlaceholders.forEach(photo => {
+            photo.addEventListener('touchstart', function() {
+                this.style.opacity = '0.8';
+            });
+            
+            photo.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+                
+                // Add haptic feedback if available
+                if (navigator.vibrate) {
+                    navigator.vibrate(30);
+                }
+                
+                // Show a message
+                const messages = [
+                    "A wonderful memory with Shivam!",
+                    "Remember this fun time?",
+                    "Good times with my awesome brother!",
+                    "Shivam's amazing achievement!",
+                    "Beautiful view we enjoyed together!",
+                    "Delicious food we shared!"
+                ];
+                
+                const index = Array.from(photoPlaceholders).indexOf(this);
+                if (index < messages.length) {
+                    alert(messages[index]);
+                }
+            });
+        });
+        
+        // Create floating hearts on load
+        window.addEventListener('load', function() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFloatingHeart(), i * 300);
+            }
+        });
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.opacity = '0.7';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9998';
+            heart.style.userSelect = 'none';
+            document.body.appendChild(heart);
+            
+            const animation = heart.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 0.7 },
+                { transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 4000 + 3000,
+                easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+            });
+            
+            animation.onfinish = () => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            };
+        }
+        
+        // Add scroll-based navigation dots
+        const navDots = document.querySelectorAll('.nav-dot');
+        const sections = document.querySelectorAll('section, header');
+        
+        function updateNavDots() {
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    navDots.forEach(dot => dot.classList.remove('active'));
+                    if (navDots[index]) {
+                        navDots[index].classList.add('active');
+                    }
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateNavDots);
+        window.addEventListener('touchmove', updateNavDots);
+        
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Initialize
+        updateNavDots();
+    </script>
+</body>
+</html>
